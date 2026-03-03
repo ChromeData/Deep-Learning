@@ -1,0 +1,15 @@
+# PyCharm project settings
+.idea/
+
+# Large dataset archives - DO NOT COMMIT
+*.7z
+*.zip
+*.tar
+*.tar.gz
+
+# Raw dataset folder
+cifar-10/
+
+# OS files
+Thumbs.db
+.DS_Store
