@@ -1,0 +1,155 @@
+A. GitLab Project Setup
+For this assessment, I created a subgroup and project in GitLab using the provided course link. After setting up the repository, I cloned the project into my development environment using the Git command:
+git clone <repository-URL>
+Throughout the project, I committed and pushed changes after completing each major requirement in sections B and C. Each commit included a clear and descriptive message to document my progress and demonstrate proper version control practices. Example commit messages included:
+“Add dataset preparation script”
+“Add prepared dataset arrays (Task C)”
+“Add branch history with commit messages and dates”
+This structured workflow ensured that each stage of development was documented and traceable.
+Large raw dataset archives and extracted files were excluded from version control using a .gitignore file. This follows best practices for managing large datasets in Git repositories and ensures that only necessary project artifacts are tracked.
+The GitLab repository URL has been submitted in the “Comments to Evaluator” section. Additionally, the repository branch history was exported to demonstrate commit messages and timestamps as required.
+
+B. Data Cleaning and Preparation Process
+This project utilizes two datasets:
+The CIFAR-10 dataset
+The CIFAR-10-C corruption benchmark dataset
+The CIFAR-10 dataset consists of 60,000 color images (32×32 pixels, RGB) evenly distributed across 10 categories, with 50,000 images designated for training and 10,000 for testing (Krizhevsky et al., 2009).
+The CIFAR-10-C dataset applies 15 types of real-world corruptions at five severity levels to evaluate model robustness under degraded visual conditions (Hendrycks & Dietterich, 2019).
+
+B1. Data Cleaning Process
+Although CIFAR-10 is a curated benchmark dataset, I implemented a structured cleaning and validation pipeline to simulate real-world data preparation practices and ensure data integrity prior to neural network training.
+
+Noise Detection and Handling
+The CIFAR-10-C dataset includes intentionally corrupted images designed to evaluate robustness (Hendrycks & Dietterich, 2019). These images were grouped by corruption type and severity level. Because these corruptions are part of the benchmark design, no corrupted images were removed from the robustness evaluation set.
+For model training, only clean images from the original CIFAR-10 dataset were used.
+
+Blurriness Handling
+Blur distortions within CIFAR-10-C (e.g., motion blur, defocus blur) were retained as part of the robustness benchmark (Hendrycks & Dietterich, 2019).
+To improve generalization during training, augmentation techniques such as random transformations were optionally applied rather than removing images.
+
+Occlusion Handling
+Some CIFAR-10 images may naturally contain partial occlusions (Krizhevsky et al., 2009). These images were not removed. Instead, the preprocessing strategy focused on ensuring the neural network could learn meaningful features despite potential visual interference.
+
+Removing Null or Erroneous Images
+Validation checks were implemented to ensure data consistency:
+Detection of empty image arrays
+Verification of correct image dimensions
+Confirmation of valid file decoding
+Assertions were used to confirm that all images maintained the expected shape of (32, 32, 3). No anomalies were detected during inspection.
+
+Character or Encoding Errors
+All image files were loaded using Python and NumPy to verify correct decoding. If encoding issues had been encountered, images would have been re-saved in a standardized format. No decoding errors were identified.
+
+B1a. Tools and Libraries Used
+The following tools and libraries were used:
+Python 3.10
+NumPy
+TensorFlow / Keras
+OpenCV (cv2)
+Matplotlib
+Scikit-learn
+These tools supported data validation, preprocessing, augmentation, normalization, and dataset splitting.
+
+B2. Image Resolution Clarification
+
+The CIFAR-10 dataset consists of 32×32 pixel RGB images (Krizhevsky et al., 2009).
+To confirm this programmatically, the dataset shape was inspected:
+print(X_train.shape)
+The output confirmed:
+(50000, 32, 32, 3)
+
+Proposed Image Resolution for Training
+Because CIFAR-10 images are already standardized at 32×32 resolution, the training resolution remained:
+32×32×3
+No upscaling was applied, as artificially enlarging images can introduce interpolation artifacts and distort original feature representations.
+
+B3. Preprocessing Steps
+
+Goals of Preprocessing
+The preprocessing pipeline was designed to:
+Normalize pixel values
+Improve generalization
+Reduce overfitting
+Increase model robustness
+Prepare data for neural network training
+
+Normalization
+Pixel values originally ranged from 0 to 255. These were scaled to the range [0, 1]:
+X_train = X_train.astype("float32") / 255.0
+X_test = X_test.astype("float32") / 255.0
+Normalization promotes faster and more stable convergence during gradient descent optimization.
+
+Data Augmentation
+To enhance generalization, Keras’ ImageDataGenerator was used:
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+
+datagen = ImageDataGenerator(
+    rotation_range=15,
+    width_shift_range=0.1,
+    height_shift_range=0.1,
+    horizontal_flip=True
+)
+These transformations simulate real-world variability and reduce overfitting.
+
+B4. Padding Process
+Since CIFAR-10 images are uniformly sized at 32×32 pixels (Krizhevsky et al., 2009), no padding was required.
+If resizing were necessary, the correct order would be:
+Resize the image
+Apply padding to standardize final dimensions
+In this project, padding was not applied because image dimensions were already consistent.
+
+B5. Categories Used and Final Activation Function
+CIFAR-10 contains 10 mutually exclusive categories (Krizhevsky et al., 2009):
+Airplane
+Automobile
+Bird
+Cat
+Deer
+Dog
+Frog
+Horse
+Ship
+Truck
+Because this is a multi-class classification problem, the final dense layer of the neural network contains:
+10 neurons
+Softmax activation function
+B5. Categories Used and Final Activation Function
+
+CIFAR-10 contains 10 mutually exclusive categories (Krizhevsky et al., 2009):
+Airplane
+Automobile
+Bird
+Cat
+Deer
+Dog
+Frog
+Horse
+Ship
+Truck
+Because this is a multi-class classification problem, the final dense layer of the neural network contains:
+10 neurons
+Softmax activation function
+The Softmax function converts raw logits into a probability distribution across the 10 categories, ensuring predicted probabilities sum to one.
+
+B6. Data Division Process
+The dataset was divided using an 80/10/10 approach. The original CIFAR-10 dataset contains 50,000 training images and 10,000 test images (Krizhevsky et al., 2009).
+To create a validation set, 20% of the original training data was reserved using Scikit-learn’s train_test_split function.
+For demonstration and repository size compliance, a representative subset of the processed dataset was committed to GitLab. The same preprocessing pipeline and split logic were applied to the full dataset within the Cloud Academy lab environment.
+The committed subset maintains the same 80/20 training-validation structure and normalization process described above.
+The CIFAR-10-C dataset was used exclusively for robustness evaluation and was not included in the training process (Hendrycks & Dietterich, 2019).
+
+C. Prepared Dataset Submission
+The prepared dataset committed to GitLab includes:
+Normalized training images
+Validation split
+Test split
+Saved NumPy arrays (.npy format)
+Files committed to the repository include:
+X_train.npy
+y_train.npy
+X_val.npy
+y_val.npy
+X_test.npy
+y_test.npy
+Due to GitLab repository storage limitations, a representative subset of the prepared dataset was committed rather than the full 60,000-image dataset. However, the complete CIFAR-10 dataset was processed within the Cloud Academy lab environment using the same data cleaning, normalization, and splitting pipeline described in this paper (Krizhevsky et al., 2009).
+This approach demonstrates the full preprocessing workflow while maintaining repository size compliance.
