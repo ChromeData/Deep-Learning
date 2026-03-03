@@ -67,11 +67,11 @@ B3. Preprocessing Steps
 
 Goals of Preprocessing
 The preprocessing pipeline was designed to:
-Normalize pixel values
-Improve generalization
-Reduce overfitting
-Increase model robustness
-Prepare data for neural network training
+-Normalize pixel values
+-Improve generalization
+-Reduce overfitting
+-Increase model robustness
+-Prepare data for neural network training
 
 Normalization
 Pixel values originally ranged from 0 to 255. These were scaled to the range [0, 1]:
@@ -94,41 +94,25 @@ These transformations simulate real-world variability and reduce overfitting.
 B4. Padding Process
 Since CIFAR-10 images are uniformly sized at 32×32 pixels (Krizhevsky et al., 2009), no padding was required.
 If resizing were necessary, the correct order would be:
-Resize the image
-Apply padding to standardize final dimensions
+1.Resize the image
+2.Apply padding to standardize final dimensions
 In this project, padding was not applied because image dimensions were already consistent.
 
 B5. Categories Used and Final Activation Function
 CIFAR-10 contains 10 mutually exclusive categories (Krizhevsky et al., 2009):
-Airplane
-Automobile
-Bird
-Cat
-Deer
-Dog
-Frog
-Horse
-Ship
-Truck
+-Airplane
+-Automobile
+-Bird
+-Cat
+-Deer
+-Dog
+-Frog
+-Horse
+-Ship
+-Truck
 Because this is a multi-class classification problem, the final dense layer of the neural network contains:
-10 neurons
-Softmax activation function
-B5. Categories Used and Final Activation Function
-
-CIFAR-10 contains 10 mutually exclusive categories (Krizhevsky et al., 2009):
-Airplane
-Automobile
-Bird
-Cat
-Deer
-Dog
-Frog
-Horse
-Ship
-Truck
-Because this is a multi-class classification problem, the final dense layer of the neural network contains:
-10 neurons
-Softmax activation function
+-10 neurons
+-Softmax activation function
 The Softmax function converts raw logits into a probability distribution across the 10 categories, ensuring predicted probabilities sum to one.
 
 B6. Data Division Process
@@ -140,16 +124,20 @@ The CIFAR-10-C dataset was used exclusively for robustness evaluation and was no
 
 C. Prepared Dataset Submission
 The prepared dataset committed to GitLab includes:
-Normalized training images
-Validation split
-Test split
-Saved NumPy arrays (.npy format)
+-Normalized training images
+-Validation split
+-Test split
+-Saved NumPy arrays (.npy format)
 Files committed to the repository include:
-X_train.npy
-y_train.npy
-X_val.npy
-y_val.npy
-X_test.npy
-y_test.npy
+-X_train.npy
+-y_train.npy
+-X_val.npy
+-y_val.npy
+-X_test.npy
+-y_test.npy
 Due to GitLab repository storage limitations, a representative subset of the prepared dataset was committed rather than the full 60,000-image dataset. However, the complete CIFAR-10 dataset was processed within the Cloud Academy lab environment using the same data cleaning, normalization, and splitting pipeline described in this paper (Krizhevsky et al., 2009).
 This approach demonstrates the full preprocessing workflow while maintaining repository size compliance.
+
+D. References
+Hendrycks, D., & Dietterich, T. (2019). Benchmarking neural network robustness to common corruptions and perturbations. International Conference on Learning Representations (ICLR).
+Krizhevsky, A., Nair, V., & Hinton, G. (2009). CIFAR-10 dataset. University of Toronto.
