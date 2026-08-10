@@ -1,6 +1,6 @@
 **Overview**
 
-This repository contains my completed submission for the WGU course **D802 – Deep Learning**.
+This repository contains my completed submission for the WGU course **D802: Deep Learning**.
 
 The project applies deep learning to image classification using the **CIFAR-10** dataset, a standard benchmark of 32x32 color images across ten object categories. The repository implements the data preparation stage of the deep learning workflow: decoding the raw binary dataset, reshaping and normalizing image tensors, and producing clean train, validation, and test splits saved in a model-ready format.
 
@@ -65,12 +65,12 @@ The script expects the extracted CIFAR-10 batch directory at the project root an
 
 **Repository Contents**
 
--`scripts/prepare_data.py` – CIFAR-10 decoding, reshaping, normalization, and splitting
+-`scripts/prepare_data.py`: CIFAR-10 decoding, reshaping, normalization, and splitting
 
--`prepared_data/X_train.npy`, `y_train.npy` – Training images and labels
+-`prepared_data/X_train.npy`, `y_train.npy`: Training images and labels
 
--`prepared_data/X_val.npy`, `y_val.npy` – Validation images and labels
+-`prepared_data/X_val.npy`, `y_val.npy`: Validation images and labels
 
--`prepared_data/X_test.npy`, `y_test.npy` – Held-out test images and labels
+-`prepared_data/X_test.npy`, `y_test.npy`: Held-out test images and labels
 
--`paper` – Supporting reference material for the assessment
+-`paper`: Supporting reference material for the assessment
