@@ -1,76 +1,31 @@
-**Overview**
+# CIFAR-10 Image Data Prep
 
-This repository contains my completed submission for the WGU course **D802: Deep Learning**.
+**WGU D802 · Deep Learning**
 
-The project applies deep learning to image classification using the **CIFAR-10** dataset, a standard benchmark of 32x32 color images across ten object categories. The repository implements the data preparation stage of the deep learning workflow: decoding the raw binary dataset, reshaping and normalizing image tensors, and producing clean train, validation, and test splits saved in a model-ready format.
+Gets the CIFAR-10 image dataset (60,000 small color photos in 10 categories) ready for a neural network. The raw files are packed number lists, not images, so they need converting first.
 
-Separating data preparation from model training is deliberate. It makes preprocessing auditable, keeps the splits fixed across every training run, and removes preprocessing time from the training loop.
+## How it works
 
-**Scenario**
+1. **Unpack:** reads the 5 training files and 1 test file and joins them together.
+2. **Rebuild images:** turns each row of 3,072 numbers into a 32×32 color image.
+3. **Scale:** converts pixel values from 0–255 to 0–1, which helps the network train smoothly.
+4. **Split:** divides the training images into training and validation sets with a fixed seed, so the split is the same every run. The test set stays untouched.
+5. **Save:** writes all six arrays to `.npy` files, so training can load them instantly.
 
-CIFAR-10 is distributed as serialized Python pickle batches containing flattened pixel arrays rather than usable image tensors. Before any neural network can be trained on it, the data must be decoded, restructured into proper image dimensions, scaled, and partitioned into non-overlapping sets for training, validation, and testing.
+Data prep is kept separate from training on purpose: every training run uses exactly the same inputs.
 
-**Project Objectives**
-
--Decode the raw CIFAR-10 binary batch files into usable arrays
-
--Reshape flattened pixel data into correct image tensor dimensions
-
--Normalize pixel values into a range suitable for neural network training
-
--Produce reproducible, non-overlapping train, validation, and test splits
-
--Persist prepared data so that every training run consumes identical inputs
-
-**Technical Implementation**
-
-**Batch Decoding**
-The five CIFAR-10 training batches and the test batch are deserialized with byte-level encoding and concatenated into unified feature and label arrays.
-
-**Tensor Reshaping**
-Each flattened 3072-value row is reshaped into channel-first form and then transposed into the height-width-channel layout expected by standard deep learning frameworks, producing 32x32x3 image tensors.
-
-**Normalization**
-Pixel values are cast to 32-bit float and scaled from the 0-255 integer range into the 0-1 range. Normalized inputs stabilize gradient magnitudes and improve convergence during training.
-
-**Split Strategy**
-The prepared training pool is divided into training and validation sets using a fixed random seed, guaranteeing that the same split is reproduced on every run. The test set is held out entirely and never touched during training or tuning.
-
-**Persistence**
-All six arrays are written to disk as NumPy binary files, allowing training scripts to load prepared tensors directly without repeating preprocessing.
-
-**Skills Demonstrated**
-
--Deep learning data pipeline construction
-
--Image tensor manipulation, reshaping, and channel ordering
-
--Pixel normalization and input scaling for neural networks
-
--Reproducible train, validation, and test partitioning
-
--Binary dataset deserialization and decoding
-
--NumPy array persistence and efficient data handling
-
--Separation of preprocessing from model training for reproducibility
-
-**How to Run**
+## Run it
 
 ```
 python scripts/prepare_data.py
 ```
 
-The script expects the extracted CIFAR-10 batch directory at the project root and writes prepared arrays to the prepared_data directory.
+Put the extracted CIFAR-10 batch folder in the project root first. Output goes to `prepared_data/`.
 
-**Repository Contents**
+## Files
 
--`scripts/prepare_data.py`: CIFAR-10 decoding, reshaping, normalization, and splitting
+- `scripts/prepare_data.py`: unpacking, reshaping, scaling and splitting
+- `prepared_data/`: ready-to-use train, validation and test arrays
+- `paper`: supporting material for the assessment
 
--`prepared_data/X_train.npy`, `y_train.npy`: Training images and labels
-
--`prepared_data/X_val.npy`, `y_val.npy`: Validation images and labels
-
--`prepared_data/X_test.npy`, `y_test.npy`: Held-out test images and labels
-
--`paper`: Supporting reference material for the assessment
+**Built with:** Python, NumPy
